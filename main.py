@@ -1,16 +1,16 @@
 # SPDX-License-Identifier: MIT
-"""Emit the error-message line into the sandbox output slot."""
+"""Put the contest line where the grader looks for it."""
 
-from pathlib import Path
+import os
 
-ENTRY_DESTINATION = Path("/output") / "entry.txt"
-MESSAGE_TEXT = "NO_INTERNET: the Wi-Fi says connected and the internet is still gone."
+LINE_TO_WRITE = "NO_INTERNET: the Wi-Fi says connected and the internet is still gone."
 
 
-def put_entry() -> None:
-    ENTRY_DESTINATION.parent.mkdir(parents=True, exist_ok=True)
-    ENTRY_DESTINATION.write_text(MESSAGE_TEXT + "\n", encoding="utf-8")
+def main() -> None:
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as stream:
+        stream.write(LINE_TO_WRITE + "\n")
 
 
 if __name__ == "__main__":
-    put_entry()
+    main()
