@@ -1,18 +1,16 @@
 # SPDX-License-Identifier: MIT
-"""Write the single error-message line to the grader slot."""
+"""Emit the error-message line into the sandbox output slot."""
 
-import os
+from pathlib import Path
 
-TEXT = "401: the password change was rejected because changing it required the old password."
-SLOT = os.path.join(os.sep, "output", "entry.txt")
+ENTRY_DESTINATION = Path("/output") / "entry.txt"
+MESSAGE_TEXT = "NO_INTERNET: the Wi-Fi says connected and the internet is still gone."
 
 
-def deposit() -> None:
-    folder = os.path.dirname(SLOT)
-    os.makedirs(folder, exist_ok=True)
-    with open(SLOT, "w", encoding="utf-8") as handle:
-        handle.write(f"{TEXT}\n")
+def put_entry() -> None:
+    ENTRY_DESTINATION.parent.mkdir(parents=True, exist_ok=True)
+    ENTRY_DESTINATION.write_text(MESSAGE_TEXT + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
-    deposit()
+    put_entry()

@@ -4,7 +4,7 @@
 import subprocess
 import sys
 
-EXPECTED = "401: the password change was rejected because changing it required the old password."
+EXPECTED = "NO_INTERNET: the Wi-Fi says connected and the internet is still gone."
 
 
 def run_entrypoint() -> str:
@@ -25,10 +25,12 @@ def check_output() -> None:
     assert line.count(".") == 1, "more than one sentence"
     assert "!" not in line and "?" not in line, "extra sentence punctuation present"
     words = line.split()
-    assert len(words) <= 25, "word cap exceeded"
-    assert words[0] == "401:", "code must lead"
-    assert words[-1] == "password.", "pivot token must close the line"
-    for banned in ("ringgit", "Ringgit", "404", "SYNC_COMPLETE", "RESTORE_COMPLETE", "mother's TV", "Budget_final_v2"):
+    assert len(words) == 11, "word count changed"
+    assert words[0] == "NO_INTERNET:", "code must lead"
+    assert words[-1] == "gone.", "pivot token must close the line"
+    for banned in ("WI_FI_CONNECTED", "perfectly", "OUT_OF_SERVICE", "elevator", "brick wall",
+                   "password", "SYNC_COMPLETE", "RESTORE_COMPLETE", "mother's TV",
+                   "Budget_final_v2", "401:"):
         assert banned not in line, f"banned fragment present: {banned}"
     print(f"ok: {len(line)} chars, {len(words)} words, one sentence, pivot last")
     print(line)
